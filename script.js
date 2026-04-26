@@ -28,12 +28,34 @@ discoverBtn.addEventListener('click', async () => {
   discoverResult.classList.remove('hidden');
   document.getElementById('discoverBooks').innerHTML = '<p style="text-align:center; color:#9a7a9a;">✨ Finding your perfect reads...</p>';
 
+  await getBookRecommendations(readerType, genres, vibes);
+});
+
+// SURPRISE ME BUTTON
+const surpriseBtn = document.getElementById('surpriseBtn');
+
+surpriseBtn.addEventListener('click', async () => {
+  const genres = ['fantasy', 'romance', 'thriller', 'sci-fi', 'historical fiction', 'literary fiction', 'mystery'];
+  const vibes = ['cozy', 'dark and twisty', 'feel-good', 'makes you cry', 'thought-provoking', 'adventurous'];
+  const randomGenre = genres[Math.floor(Math.random() * genres.length)];
+  const randomVibe = vibes[Math.floor(Math.random() * vibes.length)];
+
+  discoverResult.classList.remove('hidden');
+  document.getElementById('discoverBooks').innerHTML = '<p style="text-align:center; color:#9a7a9a;">✨ Picking something magical for you...</p>';
+
+  window.scrollTo({ top: document.getElementById('discover').offsetTop, behavior: 'smooth' });
+
+  await getBookRecommendations('any reader', randomGenre, randomVibe);
+});
+
+// SHARED FUNCTION - GET BOOK RECOMMENDATIONS
+async function getBookRecommendations(readerType, genres, vibes) {
   try {
     const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': 'Bearer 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'
+        'Authorization': 'Bearer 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'
       },
       body: JSON.stringify({
         model: 'openrouter/free',
@@ -79,15 +101,9 @@ Bonus: title one, title two, title three`
     });
 
     const data = await response.json();
-
-    if (data.choices && data.choices[0]) {
-      const content = data.choices[0].message.content || data.choices[0].message?.reasoning;
-if (content) {
-  displayBooks(content);
-} else {
-  document.getElementById('discoverBooks').innerHTML = '<p>Something went wrong. Please try again!</p>';
-  console.log('Full response:', JSON.stringify(data));
-}
+    const content = data.choices?.[0]?.message?.content || data.choices?.[0]?.message?.reasoning;
+    if (content) {
+      displayBooks(content);
     } else {
       document.getElementById('discoverBooks').innerHTML = '<p>Something went wrong. Please try again!</p>';
       console.log('API response:', data);
@@ -96,7 +112,7 @@ if (content) {
     document.getElementById('discoverBooks').innerHTML = '<p>Something went wrong. Please try again!</p>';
     console.log('Error:', err);
   }
-});
+}
 
 // DISPLAY BOOKS
 async function displayBooks(text) {
@@ -148,17 +164,22 @@ async function createBookCard(book) {
   const card = document.createElement('div');
   card.className = 'book-card';
 
-  let coverUrl = 'https://placehold.co/80x120?text=📖';
+  let coverUrl = null;
   try {
-    const res = await fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(book.title)}&limit=1&fields=cover_i`);
+    const res = await fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(book.title + ' ' + book.author)}&limit=1&fields=cover_i,title`);
     const data = await res.json();
-    if (data.docs && data.docs[0] && data.docs[0].cover_i) {
-      coverUrl = `https://covers.openlibrary.org/b/id/${data.docs[0].cover_i}-M.jpg`;
+    const result = data.docs?.[0];
+    if (result?.cover_i) {
+      coverUrl = `https://covers.openlibrary.org/b/id/${result.cover_i}-M.jpg`;
     }
   } catch {}
 
+  const coverHTML = coverUrl
+    ? `<img class="book-cover" src="${coverUrl}" alt="${book.title}" />`
+    : `<div class="book-cover-placeholder">📖</div>`;
+
   card.innerHTML = `
-    <img class="book-cover" src="${coverUrl}" alt="${book.title}" />
+    ${coverHTML}
     <div class="book-info">
       <div class="book-title">${book.title}</div>
       <div class="book-author">by ${book.author}</div>
