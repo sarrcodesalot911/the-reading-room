@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Reading Room</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=sawp" rel="stylesheet" />
+    </head>
+    <body>
+        <nav>
+            <div class="logo">The Reading Room</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#discover">Discover</a></li>
+                <li><a href="#readalike">Read-Alike</a></li>
+                <li><a href="#shelf">My Shelf</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+            </ul>
+        </nav>
+        <section id="home">
+            <h1>Your Next Favorite Book Is Waiting</h1>
+            <p>Tell us who you are, what you are in the mood for, and we'll find your perfect read.</p>
+            <button id="surpriseBtn">✨ Surprise Me!!</button>
+        </section>
+        <section id="discover">
+            <h2>Find Your Next Read</h2>
+            <p class="section-subtitle">Tell us a little about yourslef and what you're feeling</p>
+            <div class="filter-group">
+                <h3>I am a...</h3>
+                <div class="pills" id="readerType">
+                    <button class="pill" data-value="first-time">First-Time Reader</button>
+                    <button class="pill" data-value="casual">Casual Reader</button>
+                    <button class="pill" data-value="intermediate">intermediate</button>
+                    <button class="pill" data-value="avid">Avid</button>
+                </div>
+            </div>
+            <div class="filter-group">
+                <h3>Genre</h3>
+                <div class="pills" id="genre">
+                    <button class="pill" data-value="fantasy">Fantasy</button>
+                    <button class="pill" data-value="romance">Romance</button>
+                    <button class="pill" data-value="thriller">Thriller</button>
+                    <button class="pill" data-value="sci=fi">Sci-Fi</button>
+                    <button class="pill" data-value="historical fiction">Historical Fiction</button>
+                    <button class="pill" data-value="literary fiction">Literary Fiction</button>
+                    <button class="pill" data-value="non-fiction">Non-Fiction</button>
+                    <button class="pill" data-value="mystery">Mystery</button>
+                </div>
+            </div>
+            <div class="filter-group">
+                <h3>Vibe</h3>
+                <div class="pills" id="vibe">
+                    <button class="pill" data-value="cozy">🕯️ Cozy</button>
+                    <button class="pill" data-value="dark and twisty">🌑 Dark & Twisty</button>
+                    <button class="pill" data-value="feel-good">☀️ Feel-Good</button>
+                    <button class="pill" data-value="makes you cry">🌧️ Makes You Cry</button>
+                    <button class="pill" data-value="thought-provoking">🧠 Thought-Provoking</button>
+                    <button class="pill" data-value="adventurous">⚡ Adventurous</button>
+                </div>
+            </div>
+            <button id="discoverBtn">Find My Book ✨</button>
+            <div id="discoverResult" class="result-box hidden">
+  <div id="discoverBooks"></div>
+</div>
+        </section>
+        <script src="script.js"></script>
+    </body>
+</html>
